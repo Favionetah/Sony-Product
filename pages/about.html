@@ -1,1 +1,31 @@
-//hace falta codigo (debe ser simplemente un html con informacion sobre la pagina)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de | Sony WH-1000XM5</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body { overflow-x: hidden; }
+        .about-page { min-height: 100vh; padding: 120px 24px 64px; max-width: 900px; margin: 0 auto; }
+        .about-page h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 16px; letter-spacing: -0.02em; }
+        .about-page p { color: var(--text-secondary); margin-bottom: 16px; line-height: 1.7; }
+        .about-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 32px; margin-top: 32px; }
+        .about-back { display: inline-flex; margin-top: 24px; color: var(--accent); text-decoration: none; font-weight: 500; }
+        .about-back:hover { color: var(--accent-hover); }
+    </style>
+</head>
+<body>
+    <main class="about-page">
+        <span class="section-tag">Acerca de</span>
+        <h1>Sony WH-1000XM5</h1>
+        <p>Esta landing page presenta los audífonos Sony WH-1000XM5, destacando su diseño premium, cancelación de ruido líder en la industria, comodidad para uso prolongado y experiencia de audio de alta resolución.</p>
+        <div class="about-card">
+            <p><strong style="color:var(--text-primary)">Proyecto:</strong> Landing page estática creada con HTML, CSS y JavaScript.</p>
+            <p><strong style="color:var(--text-primary)">Animaciones:</strong> GSAP + ScrollTrigger/ScrollSmoother para transiciones y efectos de scroll.</p>
+            <p style="margin-bottom:0"><strong style="color:var(--text-primary)">Objetivo:</strong> Mostrar el producto de forma visual, moderna y adaptable a dispositivos móviles.</p>
+        </div>
+        <a class="about-back" href="../index.html">← Volver al inicio</a>
+    </main>
+</body>
+</html>

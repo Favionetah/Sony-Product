@@ -1,11 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, SplitText);
 
+    const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
     const smoother = ScrollSmoother.create({
         wrapper: "#smooth-wrapper",
         content: "#smooth-content",
-        smooth: 1.2,
-        effects: true,
+        smooth: isTouchDevice ? 0.8 : 1.2,
+        effects: !isTouchDevice,
         normalizeScroll: true
     });
 
@@ -256,17 +258,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: "power3.out"
             });
 
-            gsap.to(expImages, {
-                scrollTrigger: {
-                    trigger: '#experience',
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1
-                },
-                y: -50,
-                rotateY: (i) => (i - 1) * 15,
-                stagger: 0.1
-            });
+            if (!isTouchDevice) {
+                gsap.to(expImages, {
+                    scrollTrigger: {
+                        trigger: '#experience',
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 1
+                    },
+                    y: -50,
+                    rotateY: (i) => (i - 1) * 15,
+                    stagger: 0.1
+                });
+            }
 
             gsap.from('.experience-caption', {
                 scrollTrigger: {
