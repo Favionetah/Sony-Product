@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initFormHandler();
     initColorSwitcher();
+    initLanguageToggle();
 
     function initHeroAnimations() {
         const titleLines = document.querySelectorAll('.title-line');
@@ -480,6 +481,85 @@ document.addEventListener('DOMContentLoaded', () => {
         if (defaultCase) {
             gsap.to(defaultCase, { opacity: 1, scale: 1, zIndex: 10, duration: 0 });
         }
+    }
+
+    function initLanguageToggle() {
+        const btn = document.getElementById('lang-toggle');
+        if (!btn) return;
+
+        const translations = {
+            en: {
+                'nav.product': 'Product', 'nav.features': 'Features', 'nav.experience': 'Experience', 'nav.reserve': 'Reserve',
+                'hero.tag': 'All New', 'hero.title1': 'Beyond', 'hero.title2': 'Silence.',
+                'hero.subtitle': 'The WH-1000XM5. Silence, redefined.', 'hero.reserve': 'Reserve Now', 'hero.learn': 'Learn More', 'hero.scroll': 'Scroll to explore',
+                'product.tag': 'Design', 'product.title': 'Crafted for<br>perfection.', 'product.desc': 'Every curve, every detail — designed for the ultimate listening experience. Lightweight, comfortable, unmistakably premium.',
+                'rotation.tag': '360° View', 'rotation.title': 'Every angle,<br>perfected.',
+                'features.tag': 'Technology', 'features.title': 'Industry-leading<br>noise cancellation.',
+                'features.f1.title': 'Integrated Processor V1', 'features.f1.desc': 'Unlocks the full potential of our HD Noise Cancelling Processor QN1.',
+                'features.f2.title': '30-Hour Battery', 'features.f2.desc': 'Enough power for even long trips. Quick charge: 3 hours in 3 minutes.',
+                'features.f3.title': 'Crystal Calls', 'features.f3.desc': 'Precise Voice Pickup Technology with AI-based noise reduction.',
+                'features.f4.title': 'Hi-Res Audio', 'features.f4.desc': '30mm drivers deliver exceptional clarity across all frequencies.',
+                'life1.tag': 'Noise Cancellation', 'life1.title': 'Your world,<br>silent.', 'life1.desc': "Block out the chaos. Whether you're on a flight, in a busy café, or navigating a crowded city — immerse yourself in your music without interruption.",
+                'life2.tag': 'Comfort', 'life2.title': 'All-day<br>comfort.', 'life2.desc': 'Designed for extended listening. Soft, pressure-relieving ear cushions and a lightweight frame let you enjoy your music for hours without fatigue.',
+                'life3.tag': 'Commute', 'life3.title': 'Your perfect<br>companion.', 'life3.desc': 'From morning commutes to cross-country flights. 30-hour battery, premium case, and smart features that adapt to your environment wherever you go.',
+                'exp.tag': 'Experience', 'exp.title': 'Designed to<br>fit you.', 'exp.caption': 'Premium carry case included',
+                'cta.tag': 'Limited Release', 'cta.title': 'Be the first.', 'cta.subtitle': 'Reserve your WH-1000XM5 and be among the first to experience true silence.',
+                'form.name': 'Nombre/s', 'form.last1': 'Apellido Paterno', 'form.last2': 'Apellido Materno', 'form.email': 'Correo electronico', 'form.phone': 'Telefono Celular',
+                'form.select': 'Select your color', 'form.black': 'Black — $399.99', 'form.blue': 'Blue — $399.99', 'form.white': 'White — $399.99', 'form.pink': 'Pink — $399.99',
+                'form.submit': 'Reserve Now', 'success.title': "You're on the list!", 'success.desc': "We'll notify you when WH-1000XM5 is available.",
+                'footer.privacy': 'Privacy', 'footer.terms': 'Terms', 'footer.support': 'Support'
+            },
+            es: {
+                'nav.product': 'Producto', 'nav.features': 'Funciones', 'nav.experience': 'Experiencia', 'nav.reserve': 'Reservar',
+                'hero.tag': 'Todo Nuevo', 'hero.title1': 'Más allá', 'hero.title2': 'del silencio.',
+                'hero.subtitle': 'Los WH-1000XM5. El silencio, redefinido.', 'hero.reserve': 'Reservar ahora', 'hero.learn': 'Saber más', 'hero.scroll': 'Desplázate para explorar',
+                'product.tag': 'Diseño', 'product.title': 'Creado para la<br>perfección.', 'product.desc': 'Cada curva, cada detalle — diseñado para la mejor experiencia de escucha. Ligero, cómodo, inconfundiblemente premium.',
+                'rotation.tag': 'Vista 360°', 'rotation.title': 'Cada ángulo,<br>perfeccionado.',
+                'features.tag': 'Tecnología', 'features.title': 'Cancelación de ruido<br>líder en la industria.',
+                'features.f1.title': 'Procesador Integrado V1', 'features.f1.desc': 'Desbloquea todo el potencial de nuestro procesador HD de cancelación de ruido QN1.',
+                'features.f2.title': 'Batería de 30 horas', 'features.f2.desc': 'Energía suficiente incluso para viajes largos. Carga rápida: 3 horas en 3 minutos.',
+                'features.f3.title': 'Llamadas nítidas', 'features.f3.desc': 'Tecnología Precise Voice Pickup con reducción de ruido basada en IA.',
+                'features.f4.title': 'Audio Hi-Res', 'features.f4.desc': 'Controladores de 30 mm que ofrecen una claridad excepcional en todas las frecuencias.',
+                'life1.tag': 'Cancelación de ruido', 'life1.title': 'Tu mundo,<br>en silencio.', 'life1.desc': 'Bloquea el caos. Ya sea en un vuelo, en una cafetería concurrida o en una ciudad llena de gente — sumérgete en tu música sin interrupciones.',
+                'life2.tag': 'Comodidad', 'life2.title': 'Comodidad<br>todo el día.', 'life2.desc': 'Diseñado para escuchar durante horas. Almohadillas suaves que alivian la presión y una estructura ligera para disfrutar sin fatiga.',
+                'life3.tag': 'Desplazamientos', 'life3.title': 'Tu compañero<br>perfecto.', 'life3.desc': 'Desde el trayecto diario hasta vuelos largos. Batería de 30 horas, estuche premium y funciones inteligentes que se adaptan a tu entorno.',
+                'exp.tag': 'Experiencia', 'exp.title': 'Diseñado para<br>adaptarse a ti.', 'exp.caption': 'Estuche premium incluido',
+                'cta.tag': 'Lanzamiento limitado', 'cta.title': 'Sé el primero.', 'cta.subtitle': 'Reserva tus WH-1000XM5 y sé de los primeros en experimentar el verdadero silencio.',
+                'form.name': 'Nombre/s', 'form.last1': 'Apellido Paterno', 'form.last2': 'Apellido Materno', 'form.email': 'Correo electrónico', 'form.phone': 'Teléfono Celular',
+                'form.select': 'Selecciona tu color', 'form.black': 'Negro — $399.99', 'form.blue': 'Azul — $399.99', 'form.white': 'Blanco — $399.99', 'form.pink': 'Rosa — $399.99',
+                'form.submit': 'Reservar ahora', 'success.title': '¡Estás en la lista!', 'success.desc': 'Te avisaremos cuando los WH-1000XM5 estén disponibles.',
+                'footer.privacy': 'Privacidad', 'footer.terms': 'Términos', 'footer.support': 'Soporte'
+            }
+        };
+
+        let currentLang = localStorage.getItem('site-lang') || 'en';
+
+        const applyLang = (lang) => {
+            const dict = translations[lang];
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+
+            btn.textContent = lang === 'en' ? 'ES' : 'EN';
+            btn.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+            localStorage.setItem('site-lang', lang);
+            currentLang = lang;
+        };
+
+        btn.addEventListener('click', () => {
+            applyLang(currentLang === 'en' ? 'es' : 'en');
+            ScrollTrigger.refresh();
+        });
+
+        applyLang(currentLang);
     }
 
     ScrollTrigger.refresh();

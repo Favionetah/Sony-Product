@@ -17,13 +17,14 @@
             <header class="nav-header">
                 <div class="nav-content">
                     <a href="#" class="logo">SONY</a>
-                    <nav class="nav-links">
-                        <a href="#product" class="nav-link">Product</a>
-                        <a href="#features" class="nav-link">Features</a>
-                        <a href="#lifestyle" class="nav-link">Experience</a>
-                        <a href="#reserve" class="nav-link btn-nav">Reserve</a>
+                    <nav class="nav-links" id="primary-nav">
+                        <a href="#product" class="nav-link" data-i18n="nav.product">Product</a>
+                        <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
+                        <a href="#lifestyle" class="nav-link" data-i18n="nav.experience">Experience</a>
+                        <a href="#reserve" class="nav-link btn-nav" data-i18n="nav.reserve">Reserve</a>
+                        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Cambiar a español">ES</button>
                     </nav>
-                    <button class="mobile-menu-btn" type="button" aria-label="Abrir menú">
+                    <button class="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
                         <span></span>
                         <span></span>
                     </button>
@@ -34,18 +35,18 @@
                 <!-- Hero Section -->
                 <section class="hero-section" id="hero">
                     <div class="hero-content">
-                        <span class="hero-tag">All New</span>
+                        <span class="hero-tag" data-i18n="hero.tag">All New</span>
                         <h1 class="hero-title">
-                            <span class="title-line">Beyond</span>
-                            <span class="title-line">Silence.</span>
+                            <span class="title-line" data-i18n="hero.title1">Beyond</span>
+                            <span class="title-line" data-i18n="hero.title2">Silence.</span>
                         </h1>
-                        <p class="hero-subtitle">The WH-1000XM5. Silence, redefined.</p>
+                        <p class="hero-subtitle" data-i18n="hero.subtitle">The WH-1000XM5. Silence, redefined.</p>
                         <div class="hero-cta">
                             <a href="#reserve" class="btn-primary magnetic-btn">
-                                <span>Reserve Now</span>
+                                <span data-i18n="hero.reserve">Reserve Now</span>
                             </a>
                             <a href="#product" class="btn-secondary">
-                                <span>Learn More</span>
+                                <span data-i18n="hero.learn">Learn More</span>
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M7 17L17 7M17 7H7M17 7V17"/>
                                 </svg>
@@ -62,7 +63,7 @@
                         <div class="product-glow"></div>
                     </div>
                     <div class="scroll-indicator">
-                        <span>Scroll to explore</span>
+                        <span data-i18n="hero.scroll">Scroll to explore</span>
                         <div class="scroll-line"></div>
                     </div>
                 </section>
@@ -77,9 +78,9 @@
                             <div class="product-shadow"></div>
                         </div>
                         <div class="product-info">
-                            <span class="section-tag">Design</span>
-                            <h2 class="section-title">Crafted for<br>perfection.</h2>
-                            <p class="product-desc">Every curve, every detail — designed for the ultimate listening experience. Lightweight, comfortable, unmistakably premium.</p>
+                            <span class="section-tag" data-i18n="product.tag">Design</span>
+                            <h2 class="section-title" data-i18n-html="product.title">Crafted for<br>perfection.</h2>
+                            <p class="product-desc" data-i18n="product.desc">Every curve, every detail — designed for the ultimate listening experience. Lightweight, comfortable, unmistakably premium.</p>
                             <div class="product-colors">
                                 <button class="color-btn active" data-color="black" style="background: #1a1a1a;"></button>
                                 <button class="color-btn" data-color="blue" style="background: #2d5aa0;"></button>
@@ -93,8 +94,8 @@
                 <!-- Product Rotation Section -->
                 <section class="product-rotation-section" id="rotation">
                     <div class="rotation-header">
-                        <span class="section-tag">360° View</span>
-                        <h2 class="section-title">Every angle,<br>perfected.</h2>
+                        <span class="section-tag" data-i18n="rotation.tag">360° View</span>
+                        <h2 class="section-title" data-i18n-html="rotation.title">Every angle,<br>perfected.</h2>
                     </div>
                     <div class="rotation-showcase">
                         <div class="rotation-product">
@@ -108,40 +109,40 @@
                 <!-- Features Section -->
                 <section class="features-section" id="features">
                     <div class="section-header">
-                        <span class="section-tag">Technology</span>
-                        <h2 class="section-title">Industry-leading<br>noise cancellation.</h2>
+                        <span class="section-tag" data-i18n="features.tag">Technology</span>
+                        <h2 class="section-title" data-i18n-html="features.title">Industry-leading<br>noise cancellation.</h2>
                     </div>
                     <div class="features-grid">
                         <div class="feature-card reveal-card">
                             <div class="feature-icon">
                                 <img src="assets/icons/noise-cancelling.png" alt="Noise Cancelling" style="width: 48px; filter: invert(1);">
                             </div>
-                            <h3>Integrated Processor V1</h3>
-                            <p>Unlocks the full potential of our HD Noise Cancelling Processor QN1.</p>
+                            <h3 data-i18n="features.f1.title">Integrated Processor V1</h3>
+                            <p data-i18n="features.f1.desc">Unlocks the full potential of our HD Noise Cancelling Processor QN1.</p>
                             <div class="feature-highlight"></div>
                         </div>
                         <div class="feature-card reveal-card">
                             <div class="feature-icon">
                                 <img src="assets/icons/battery-charging.png" alt="Battery" style="width: 36px; filter: invert(1);">
                             </div>
-                            <h3>30-Hour Battery</h3>
-                            <p>Enough power for even long trips. Quick charge: 3 hours in 3 minutes.</p>
+                            <h3 data-i18n="features.f2.title">30-Hour Battery</h3>
+                            <p data-i18n="features.f2.desc">Enough power for even long trips. Quick charge: 3 hours in 3 minutes.</p>
                             <div class="feature-highlight"></div>
                         </div>
                         <div class="feature-card reveal-card">
                             <div class="feature-icon">
                                 <img src="assets/icons/phone-call.png" alt="Calls" style="width: 36px; filter: invert(1);">
                             </div>
-                            <h3>Crystal Calls</h3>
-                            <p>Precise Voice Pickup Technology with AI-based noise reduction.</p>
+                            <h3 data-i18n="features.f3.title">Crystal Calls</h3>
+                            <p data-i18n="features.f3.desc">Precise Voice Pickup Technology with AI-based noise reduction.</p>
                             <div class="feature-highlight"></div>
                         </div>
                         <div class="feature-card reveal-card">
                             <div class="feature-icon">
                                 <img src="assets/icons/processor.png" alt="Audio" style="width: 36px; filter: invert(1);">
                             </div>
-                            <h3>Hi-Res Audio</h3>
-                            <p>30mm drivers deliver exceptional clarity across all frequencies.</p>
+                            <h3 data-i18n="features.f4.title">Hi-Res Audio</h3>
+                            <p data-i18n="features.f4.desc">30mm drivers deliver exceptional clarity across all frequencies.</p>
                             <div class="feature-highlight"></div>
                         </div>
                     </div>
@@ -151,9 +152,9 @@
                 <section class="lifestyle-section" id="lifestyle-nc">
                     <div class="lifestyle-content">
                         <div class="lifestyle-text">
-                            <span class="section-tag">Noise Cancellation</span>
-                            <h2 class="section-title">Your world,<br>silent.</h2>
-                            <p>Block out the chaos. Whether you're on a flight, in a busy café, or navigating a crowded city — immerse yourself in your music without interruption.</p>
+                            <span class="section-tag" data-i18n="life1.tag">Noise Cancellation</span>
+                            <h2 class="section-title" data-i18n-html="life1.title">Your world,<br>silent.</h2>
+                            <p data-i18n="life1.desc">Block out the chaos. Whether you're on a flight, in a busy café, or navigating a crowded city — immerse yourself in your music without interruption.</p>
                         </div>
                         <div class="lifestyle-image">
                             <img src="assets/images/products/sony-xm5-black-man-night-city-noise-cancelling.png" alt="Noise Cancelling in City" class="lifestyle-img" loading="lazy" decoding="async">
@@ -170,9 +171,9 @@
                             <div class="lifestyle-overlay"></div>
                         </div>
                         <div class="lifestyle-text">
-                            <span class="section-tag">Comfort</span>
-                            <h2 class="section-title">All-day<br>comfort.</h2>
-                            <p>Designed for extended listening. Soft, pressure-relieving ear cushions and a lightweight frame let you enjoy your music for hours without fatigue.</p>
+                            <span class="section-tag" data-i18n="life2.tag">Comfort</span>
+                            <h2 class="section-title" data-i18n-html="life2.title">All-day<br>comfort.</h2>
+                            <p data-i18n="life2.desc">Designed for extended listening. Soft, pressure-relieving ear cushions and a lightweight frame let you enjoy your music for hours without fatigue.</p>
                         </div>
                     </div>
                 </section>
@@ -181,9 +182,9 @@
                 <section class="lifestyle-section" id="lifestyle-commute">
                     <div class="lifestyle-content">
                         <div class="lifestyle-text">
-                            <span class="section-tag">Commute</span>
-                            <h2 class="section-title">Your perfect<br>companion.</h2>
-                            <p>From morning commutes to cross-country flights. 30-hour battery, premium case, and smart features that adapt to your environment wherever you go.</p>
+                            <span class="section-tag" data-i18n="life3.tag">Commute</span>
+                            <h2 class="section-title" data-i18n-html="life3.title">Your perfect<br>companion.</h2>
+                            <p data-i18n="life3.desc">From morning commutes to cross-country flights. 30-hour battery, premium case, and smart features that adapt to your environment wherever you go.</p>
                         </div>
                         <div class="lifestyle-image">
                             <img src="assets/images/products/sony-xm5-white-woman-train-station-commute.png" alt="Commute" class="lifestyle-img" loading="lazy" decoding="async">
@@ -195,8 +196,8 @@
                 <!-- Experience Section -->
                 <section class="experience-section" id="experience">
                     <div class="section-header">
-                        <span class="section-tag">Experience</span>
-                        <h2 class="section-title">Designed to<br>fit you.</h2>
+                        <span class="section-tag" data-i18n="exp.tag">Experience</span>
+                        <h2 class="section-title" data-i18n-html="exp.title">Designed to<br>fit you.</h2>
                     </div>
                     <div class="experience-showcase">
                         <div class="experience-images">
@@ -206,7 +207,7 @@
                             <img src="assets/images/products/case_xm5_pink.png" alt="Case Pink" class="exp-img" data-color="pink" loading="lazy" decoding="async">
                         </div>
                         <div class="experience-caption">
-                            <p>Premium carry case included</p>
+                            <p data-i18n="exp.caption">Premium carry case included</p>
                         </div>
                     </div>
                 </section>
@@ -214,44 +215,44 @@
                 <!-- CTA Section -->
                 <section class="cta-section" id="reserve">
                     <div class="cta-content">
-                        <span class="section-tag">Limited Release</span>
-                        <h2 class="cta-title">Be the first.</h2>
-                        <p class="cta-subtitle">Reserve your WH-1000XM5 and be among the first to experience true silence.</p>
+                        <span class="section-tag" data-i18n="cta.tag">Limited Release</span>
+                        <h2 class="cta-title" data-i18n="cta.title">Be the first.</h2>
+                        <p class="cta-subtitle" data-i18n="cta.subtitle">Reserve your WH-1000XM5 and be among the first to experience true silence.</p>
                         
                         <form class="reserve-form" id="reserve-form">
                             <div class="form-row">
                                 <div class="form-group">
                                     <input type="text" id="name" placeholder=" " required>
-                                    <label for="name">Nombre/s</label>
+                                    <label for="name" data-i18n="form.name">Nombre/s</label>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="ApellidoPat" placeholder=" " required>
-                                    <label for="ApellidoPat">Apellido Paterno</label>
+                                    <label for="ApellidoPat" data-i18n="form.last1">Apellido Paterno</label>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="ApellidoMat" placeholder=" " required>
-                                    <label for="ApellidoMat">Apellido Materno</label>
+                                    <label for="ApellidoMat" data-i18n="form.last2">Apellido Materno</label>
                                 </div>
                                 <div class="form-group">
                                     <input type="email" id="email" placeholder=" " required>
-                                    <label for="email">Correo electronico</label>
+                                    <label for="email" data-i18n="form.email">Correo electronico</label>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="phone" placeholder=" " required>
-                                    <label for="phone">Telefono Celular</label>
+                                    <label for="phone" data-i18n="form.phone">Telefono Celular</label>
                                 </div>
                             </div>
                             <div class="form-group full-width">
                                 <select id="model" required>
-                                    <option value="" disabled selected>Select your color</option>
-                                    <option value="black">Black — $399.99</option>
-                                    <option value="blue">Blue — $399.99</option>
-                                    <option value="white">White — $399.99</option>
-                                    <option value="pink">Pink — $399.99</option>
+                                    <option value="" disabled selected data-i18n="form.select">Select your color</option>
+                                    <option value="black" data-i18n="form.black">Black — $399.99</option>
+                                    <option value="blue" data-i18n="form.blue">Blue — $399.99</option>
+                                    <option value="white" data-i18n="form.white">White — $399.99</option>
+                                    <option value="pink" data-i18n="form.pink">Pink — $399.99</option>
                                 </select>
                             </div>
                             <button type="submit" class="btn-submit magnetic-btn">
-                                <span>Reserve Now</span>
+                                <span data-i18n="form.submit">Reserve Now</span>
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M5 12h14M12 5l7 7-7 7"/>
                                 </svg>
@@ -264,8 +265,8 @@
                                     <path d="M20 6L9 17l-5-5"/>
                                 </svg>
                             </div>
-                            <h3>You're on the list!</h3>
-                            <p>We'll notify you when WH-1000XM5 is available.</p>
+                            <h3 data-i18n="success.title">You're on the list!</h3>
+                            <p data-i18n="success.desc">We'll notify you when WH-1000XM5 is available.</p>
                         </div>
                     </div>
                 </section>
@@ -276,9 +277,9 @@
                     <div class="footer-brand">SONY</div>
                     <p class="footer-copy">© 2026 Sony Electronics Inc. All rights reserved.</p>
                     <div class="footer-links">
-                        <a href="#">Privacy</a>
-                        <a href="#">Terms</a>
-                        <a href="#">Support</a>
+                        <a href="#" data-i18n="footer.privacy">Privacy</a>
+                        <a href="#" data-i18n="footer.terms">Terms</a>
+                        <a href="#" data-i18n="footer.support">Support</a>
                     </div>
                 </div>
             </footer>

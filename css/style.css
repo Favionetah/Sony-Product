@@ -144,6 +144,24 @@ body.cursor-active .cursor-follower {
     gap: 40px;
 }
 
+.lang-toggle {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-family: inherit;
+}
+
+.lang-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .nav-link {
     font-size: 0.875rem;
     font-weight: 500;
@@ -1104,6 +1122,12 @@ body.cursor-active .cursor-follower {
         margin-top: 8px;
         text-align: center;
         padding: 14px 20px;
+    }
+
+    .lang-toggle {
+        margin-top: 12px;
+        width: 100%;
+        padding: 12px 14px;
     }
 
     .mobile-menu-btn {
